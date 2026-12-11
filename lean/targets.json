@@ -24,6 +24,30 @@
           "value": "仅凭固定宿主词与模式词各游程的字母和长度，精确计算按位置选择计数的子序列出现次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The binary alphabet is included. Empty patterns have exactly one empty position tuple and one empty terminal tuple, empty hosts admit no nonempty pattern, and infeasible binomial choices vanish.",
+        "correspondence": {
+          "conclusion": "The count is exactly the sum over admissible terminal run tuples of products of binomial differences, with an earlier interval count using equality of letters. This is the requested finite alphabet indexing in place of the parity condition in the binary formula.",
+          "correspondence": "The manuscript uses one-based indices and Lean uses zero-based Fin types. Strict monotonicity equates the all-earlier-endpoints condition with the preceding endpoint condition. The first interval is unrestricted below other than the host run domain.",
+          "definitions": "Occurrences are increasing tuples of selected positions matching the full pattern, and maximal runs are nonempty constant-letter blocks with distinct adjacent letters. Finite list concatenation and filtered finite functions reproduce those notions.",
+          "hypotheses": "Every natural alphabet size of at least two is allowed, every pair of finite words is allowed via its maximal-run data, and each run length is positive and consecutive run letters differ. No positivity assumption on the count is made.",
+          "reviewer": "site-review-rVZ7fi3Hmdr7AVhWKrJA4ZaIp-p4R65ZVsA4MBJUJpU",
+          "scope": "The first independently identifiable request of subsection four point three is covered. The degree-saturation question of subsection four point two, the subsequent generalization of Theorem one point eight to an upper bound and further improvement questions in subsection four point four are distinct.",
+          "source_statement": "Bruda, Enumerating binary words restricted by subsequence frequency, arXiv version one dated June 30, 2026, page nineteen subsection four point three, asks first to extend Proposition three point four to words on a finite alphabet. Page twelve states the binary identity and pages twelve to thirteen prove it."
+        },
+        "dependencies": "Mathlib supplies the finite enumeration, list constructions, strict monotonicity, binomial coefficients, sums and products. The formal proof and its elaboration remain to be established by the server and repository workflow.",
+        "domains": "Natural run lengths and counts, a finite alphabet labeled by its natural indices, finite lists and finite position functions with no restriction on actual alphabet usage.",
+        "evidence": {
+          "audit_sha256": "9b9694ec7acff45be29693cf558fe23f8e59883c6986be8ee097b2f23edd10b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f9631a26a0391357a7582a0e8c56ac26f4f8ab491f2dea6a2f70faef7dfd9ca"
+        },
+        "nonvacuity": "Arbitrary maximal-run words instantiate the premises, including matching one-letter patterns and hosts of positive length. Both finite index sets also have concrete nonempty examples.",
+        "preparer": "site-publication-86167a17ee148efcb3f8404ed0a50f063a057074",
+        "reviewer": "site-review-rVZ7fi3Hmdr7AVhWKrJA4ZaIp-p4R65ZVsA4MBJUJpU",
+        "source_sha256": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9",
+        "target_digest": "2df62dfe88b309c717f1123d66bcee0de93eaac8be8989ace1fda78eacd8507f"
+      },
       "source": {
         "authors": [
           "Glenn Bruda"
@@ -34,7 +58,7 @@
         "revision": "86167a17ee148efcb3f8404ed0a50f063a057074",
         "sha256": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2df62dfe88b309c717f1123d66bcee0de93eaac8be8989ace1fda78eacd8507f"
     }
   }
