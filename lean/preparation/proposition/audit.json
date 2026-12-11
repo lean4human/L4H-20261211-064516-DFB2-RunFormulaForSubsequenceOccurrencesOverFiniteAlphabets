@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero runs represent the empty word, with positivity and adjacency conditions vacuous. A single run is allowed with no adjacency condition.",
+      "clause": "alphabet-and-maximal-runs",
+      "conclusion": "These assumptions make the displayed decompositions maximal and cover all finite words on the chosen alphabet by relabeling letters and taking their maximal runs.",
+      "definitions": "Fin m labels the alphabet and List.ofFn in index order followed by replication and flatten gives exactly the run concatenations in the manuscript.",
+      "dependencies": "Only standard natural numbers, finite indices, lists, replication and flattening from Mathlib are used to form the words.",
+      "hypotheses": "The lower bound two includes the binary case. Every length is positive and successive run letters are different in each of the two words.",
+      "nonvacuity": "Two letters and one run of length one in each word give actual admissible inputs. Arbitrary larger alphabets need not use all their letters.",
+      "quantifiers": "The natural alphabet size and both run counts are universally quantified, followed by all letter and length functions on their finite index types.",
+      "scope_and_credit": "Definitions one point one through one point three are Bruda’s binary conventions. Subsection four point three requests the finite alphabet extension, with no upper bound on the number of letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty domain gives one function satisfying both tests. A nonempty domain and empty codomain admit no functions.",
+      "clause": "positional-occurrences",
+      "conclusion": "The cardinality counts precisely the choices spelling the full pattern, allowing repeated equal resulting subsequence strings from different positional choices.",
+      "definitions": "StrictMono expresses the increasing position tuple and the filtered finite set counts functions individually. List.get uses the corresponding finite index.",
+      "dependencies": "Finite enumeration and classical decidability of the filtering predicates determine the count. No special counting theorem is assumed.",
+      "hypotheses": "The letters are obtained from the maximal-run concatenations already defined. No assumption that at least one occurrence exists is introduced.",
+      "nonvacuity": "For a single-letter pattern and host consisting of two copies of that letter, the two distinct choices give two distinct counted functions.",
+      "quantifiers": "All functions from pattern positions to host positions are enumerated, and each retained function satisfies the universal letter test at all pattern positions.",
+      "scope_and_credit": "The positional interpretation is Bruda’s Definitions one point one and one point two on page two, carried over unchanged to arbitrary finite alphabets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For no pattern runs the empty function occurs exactly once. For more pattern runs than host runs no strictly increasing function can survive.",
+      "clause": "terminal-run-tuples",
+      "conclusion": "The filtered set is exactly the stated set of admissible tuples. Impossible tuples with too few available matching positions contribute zero through binomial factors.",
+      "definitions": "Fin r and Fin R are zero-based versions of the one-based manuscript run indices. The function g represents the tuple of final host-run positions.",
+      "dependencies": "Finset.univ, StrictMono and the existing host and pattern letter functions express the entire index set without binary-specific parity.",
+      "hypotheses": "Maximality gives distinct letters in adjacent pattern runs, so successive last selected positions of these runs must lie in strictly later host runs.",
+      "nonvacuity": "With matching one-run words the identity map on the single run gives an admissible tuple, so the indexed sum can have nonzero summands.",
+      "quantifiers": "The sum indexes all functions assigning a host run to every pattern run, filtered by strict monotonicity and letter equality for every pattern run.",
+      "scope_and_credit": "Bruda’s Proposition three point four proof uses terminal runs and parity in the binary case. His independent extension question explicitly anticipates a different indexing set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent endpoints yield an empty earlier interval and sum zero. For the first endpoint every earlier matching host run is eligible.",
+      "clause": "earlier-matching-positions",
+      "conclusion": "This is the same earlier-position count as the manuscript after converting the one-based index and its zero sentinel to Fin indices.",
+      "definitions": "The filtered sum of v counts positions in matching runs strictly before the terminal run and strictly after the preceding terminal run, excluding terminal length.",
+      "dependencies": "The sum uses only finite index order and original host lengths. The definition does not rely on parity or removal of boundary runs.",
+      "hypotheses": "On the filtered tuples strict monotonicity makes being after all earlier endpoints equivalent to being after the immediately preceding endpoint. For the first index the condition is vacuous.",
+      "nonvacuity": "A one-run pattern can match separated host runs of its letter. In that case earlier matching runs can contribute a positive sum.",
+      "quantifiers": "For each admissible tuple and each pattern-run index the sum ranges over all host-run indices satisfying the inequalities and matching-letter test.",
+      "scope_and_credit": "Definition three point three and the proof of Proposition three point four give the corresponding interval in the binary case. The finite-alphabet version replaces parity with equality of letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nat.choose vanishes if there are too few positions. The first binomial is at least the second, so natural subtraction agrees with the combinatorial difference. Empty sums and products use zero and one.",
+      "clause": "binomial-sum-product",
+      "conclusion": "The right side partitions positional occurrences according to their terminal run tuple. For binary words the differences of successive terminal indices after boundary trimming are positive odd integers, recovering equation three.",
+      "definitions": "Nat.choose counts choices of the requested number of positions, and subtraction removes choices that fail to use the terminal host run itself.",
+      "dependencies": "The target uses natural-number binomial coefficients, finite sums and products and no external solved declaration. The equality remains the proof obligation for CI.",
+      "hypotheses": "Positive lengths and the matching endpoint condition ensure the current terminal run contributes its entire length as available matching positions. Distinct adjacent letters give disjoint ordered intervals.",
+      "nonvacuity": "For matching one-run words of pattern length one and host length two, the term is two minus zero, and the counted positional occurrences also number two.",
+      "quantifiers": "The exact equality holds for every choice of words satisfying the hypotheses, summing over every admissible terminal tuple and multiplying over all pattern-run indices.",
+      "scope_and_credit": "The original author proved the binary formula and asked for its extension in subsection four point three. The explicit finite-alphabet equality is the portal formulation of that original request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-pattern index set retains the unique empty tuple even if the host is empty. A nonempty pattern with an empty host makes both counts zero.",
+      "clause": "empty-words",
+      "conclusion": "An empty pattern has one positional occurrence and one terminal tuple whose product equals one. A nonempty pattern in an empty host has no positional occurrence and no terminal tuple.",
+      "definitions": "An empty run index type flattens to an empty list, and there is a unique map from an empty finite index type to any finite index type.",
+      "dependencies": "Standard empty finite-function enumeration and the empty list, empty product and empty sum conventions suffice. No additional artificial nonempty restriction is used.",
+      "hypotheses": "Positive run lengths imply that a nonempty run index type produces a nonempty word. Empty types meet the adjacency and length hypotheses vacuously.",
+      "nonvacuity": "These assignments actually occur among the universal choices, for example by setting the pattern or host run count to zero and the alphabet size to two.",
+      "quantifiers": "Run counts are arbitrary natural numbers and can independently be zero. The hypotheses do not exclude empty words or assume a positive occurrence count.",
+      "scope_and_credit": "The empty-word conventions extend the source’s subsection four point three formula naturally beyond its binary nonempty-run notation, with the same positional-count definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f9631a26a0391357a7582a0e8c56ac26f4f8ab491f2dea6a2f70faef7dfd9ca",
+  "repository": "lean4human/L4H-20261211-064516-DFB2-RunFormulaForSubsequenceOccurrencesOverFiniteAlphabets",
+  "reviewer_operation": "site-review-rVZ7fi3Hmdr7AVhWKrJA4ZaIp-p4R65ZVsA4MBJUJpU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the full explicitly frozen extension requested in subsection four point three, from the alphabet and maximal-run decomposition to positional occurrences, terminal runs, the earlier-position sum, the exact binomial identity and the empty-word conventions. The original source gives definitions on page two, Proposition three point four and its binary proof on pages twelve to thirteen, and independently requests the finite alphabet formula on page nineteen. The binary proof is background for the general target. The manuscript’s explicit letter matching generalizes the parity rule and the target counts the same finite choices. All manuscript and Lean excerpts are continuous strings in the frozen files.",
+  "source_digest": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9",
+  "target_id": "proposition"
+}

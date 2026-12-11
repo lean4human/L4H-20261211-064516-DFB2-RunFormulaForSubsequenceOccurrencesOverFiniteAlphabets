@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(m\\ge 2\\) be any integer and let \\(\\Sigma=\\{0,\\ldots,m-1\\}\\). Take any two finite words \\(p,w\\) over \\(\\Sigma\\), with maximal runs\n\\[\np=x_1^{u_1}\\cdots x_r^{u_r},\\qquad w=y_1^{v_1}\\cdots y_R^{v_R}.\n\\]\nEach run length is a positive integer, and consecutive run letters within each word are distinct.",
+      "id": "alphabet-and-maximal-runs",
+      "lean_fragment": "∀ (m r R : ℕ) (x : Fin r → Fin m) (y : Fin R → Fin m)\n        (u : Fin r → ℕ) (v : Fin R → ℕ),\n      2 ≤ m →\n      (∀ i, 0 < u i) →\n      (∀ j, 0 < v j) →\n      (∀ i j : Fin r, i.val + 1 = j.val → x i ≠ x j) →\n      (∀ i j : Fin R, i.val + 1 = j.val → y i ≠ y j) →\n      let pattern := (List.ofFn (fun i => List.replicate (u i) (x i))).flatten\n      let host := (List.ofFn (fun j => List.replicate (v j) (y j))).flatten",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(p=p_1\\cdots p_\\ell\\) and \\(w=w_1\\cdots w_n\\) in letters. Let \\(c_p(w)\\) be the number of choices of positions \\(1\\le a_1<\\cdots<a_\\ell\\le n\\) with \\(w_{a_t}=p_t\\) for every \\(1\\le t\\le\\ell\\). Different choices of positions are counted separately.",
+      "id": "positional-occurrences",
+      "lean_fragment": "      let occurrences :=\n        (Finset.univ.filter (fun f : Fin pattern.length → Fin host.length =>\n          StrictMono f ∧ ∀ a : Fin pattern.length, host.get (f a) = pattern.get a)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(G\\) be the set of tuples \\(g=(g_1,\\ldots,g_r)\\) satisfying \\(1\\le g_1<\\cdots<g_r\\le R\\) and \\(y_{g_i}=x_i\\) for every \\(1\\le i\\le r\\).",
+      "id": "terminal-run-tuples",
+      "lean_fragment": "      let endpoints :=\n        Finset.univ.filter (fun g : Fin r → Fin R =>\n          StrictMono g ∧ ∀ i : Fin r, y (g i) = x i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(g\\in G\\), set \\(g_0=0\\) and define\n\\[\nM_i(g)=\\sum_{\\substack{g_{i-1}< j<g_i\\\\ y_j=x_i}} v_j\\qquad(1\\le i\\le r).\n\\]",
+      "id": "earlier-matching-positions",
+      "lean_fragment": "      let earlierCount := fun (g : Fin r → Fin R) (i : Fin r) =>\n        (Finset.univ.filter (fun j : Fin R =>\n          (∀ t : Fin r, t < i → g t < j) ∧ j < g i ∧ y j = x i)).sum v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that\n\\[\nc_p(w)=\\sum_{g\\in G}\\prod_{i=1}^{r}\n\\left(\\binom{M_i(g)+v_{g_i}}{u_i}-\\binom{M_i(g)}{u_i}\\right).\n\\]\nUse \\(\\binom{a}{b}=0\\) for \\(b>a\\), with the usual empty sum and product conventions.",
+      "id": "binomial-sum-product",
+      "lean_fragment": "      occurrences = endpoints.sum (fun g =>\n        Finset.univ.prod (fun i : Fin r =>\n          Nat.choose (earlierCount g i + v (g i)) (u i) -\n            Nat.choose (earlierCount g i) (u i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty pattern has one occurrence, and the empty host has no occurrence of a nonempty pattern.",
+      "id": "empty-words",
+      "lean_fragment": "      let occurrences :=\n        (Finset.univ.filter (fun f : Fin pattern.length → Fin host.length =>\n          StrictMono f ∧ ∀ a : Fin pattern.length, host.get (f a) = pattern.get a)).card\n      let endpoints :=\n        Finset.univ.filter (fun g : Fin r → Fin R =>\n          StrictMono g ∧ ∀ i : Fin r, y (g i) = x i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86167a17ee148efcb3f8404ed0a50f063a057074",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the requested exact identity in terms of the letters and lengths of maximal runs, preserving the binary identity as a special case and giving explicit finite position and run index sets.",
+      "credit": "Glenn Bruda posed this extension in subsection four point three of his 2026 preprint and proved the binary case in Proposition three point four. The new explicit terminal run indexing is the formulation of that question used here.",
+      "motivation": "Bruda asks for an exact run based formula for the number of positional occurrences of a pattern in a word on a finite alphabet, as a first step toward generalizing his upper bound for binary words.",
+      "statement": "Generalize Bruda's run formula for \\(c_p(w)\\) to arbitrary finite alphabets. Prove the following identity, indexed by the host runs that contain the last selected position of each successive pattern run.\n\nLet \\(G\\) be the set of tuples \\(g=(g_1,\\ldots,g_r)\\) satisfying \\(1\\le g_1<\\cdots<g_r\\le R\\) and \\(y_{g_i}=x_i\\) for every \\(1\\le i\\le r\\). For each \\(g\\in G\\), set \\(g_0=0\\) and define\n\\[\nM_i(g)=\\sum_{\\substack{g_{i-1}< j<g_i\\\\ y_j=x_i}} v_j\\qquad(1\\le i\\le r).\n\\]\nShow that\n\\[\nc_p(w)=\\sum_{g\\in G}\\prod_{i=1}^{r}\n\\left(\\binom{M_i(g)+v_{g_i}}{u_i}-\\binom{M_i(g)}{u_i}\\right).\n\\]\nUse \\(\\binom{a}{b}=0\\) for \\(b>a\\), with the usual empty sum and product conventions. When \\(r=0\\), the index set contains the single empty tuple.",
+      "title": "A run formula for subsequence occurrences over finite alphabets"
+    },
+    "zh": {
+      "contribution": "形式化目标只使用两词极大游程的字母和长度，给出按末游程元组求和的精确恒等式，并保留二元特例及空词的自然约定。",
+      "credit": "原提问者为 Glenn Bruda，见二〇二六年预印本第四节第三小节。他在命题三点四证明了二元情形。此处显式列出各段模式游程所对应的宿主末游程作为索引。",
+      "motivation": "格伦·布鲁达提出将按游程计算子序列位置出现次数的组合公式推广到有限字母表，以便进一步推广二元词的游程上界。",
+      "statement": "将 Bruda 计算 \\(c_p(w)\\) 的游程公式推广到任意有限字母表。证明下面的恒等式。求和的索引记录每段模式游程的最后一个所选位置所在的宿主游程。\n\n令 \\(G\\) 为满足 \\(1\\le g_1<\\cdots<g_r\\le R\\) 且对每个 \\(1\\le i\\le r\\) 都有 \\(y_{g_i}=x_i\\) 的元组 \\(g=(g_1,\\ldots,g_r)\\) 的集合。对每个 \\(g\\in G\\)，置 \\(g_0=0\\)，定义\n\\[\nM_i(g)=\\sum_{\\substack{g_{i-1}< j<g_i\\\\ y_j=x_i}} v_j\\qquad(1\\le i\\le r).\n\\]\n证明\n\\[\nc_p(w)=\\sum_{g\\in G}\\prod_{i=1}^{r}\n\\left(\\binom{M_i(g)+v_{g_i}}{u_i}-\\binom{M_i(g)}{u_i}\\right).\n\\]\n当 \\(b>a\\) 时取 \\(\\binom{a}{b}=0\\)。空和与空积采用通常约定。当 \\(r=0\\) 时，索引集只含一个空元组。",
+      "title": "有限字母表上子序列出现次数的游程公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064516-DFB2-RunFormulaForSubsequenceOccurrencesOverFiniteAlphabets",
+  "review_scope": {
+    "boundary_cases": "The binary alphabet is included. Empty patterns have exactly one empty position tuple and one empty terminal tuple, empty hosts admit no nonempty pattern, and infeasible binomial choices vanish.",
+    "correspondence": {
+      "conclusion": "The count is exactly the sum over admissible terminal run tuples of products of binomial differences, with an earlier interval count using equality of letters. This is the requested finite alphabet indexing in place of the parity condition in the binary formula.",
+      "correspondence": "The manuscript uses one-based indices and Lean uses zero-based Fin types. Strict monotonicity equates the all-earlier-endpoints condition with the preceding endpoint condition. The first interval is unrestricted below other than the host run domain.",
+      "definitions": "Occurrences are increasing tuples of selected positions matching the full pattern, and maximal runs are nonempty constant-letter blocks with distinct adjacent letters. Finite list concatenation and filtered finite functions reproduce those notions.",
+      "hypotheses": "Every natural alphabet size of at least two is allowed, every pair of finite words is allowed via its maximal-run data, and each run length is positive and consecutive run letters differ. No positivity assumption on the count is made.",
+      "reviewer": "site-review-rVZ7fi3Hmdr7AVhWKrJA4ZaIp-p4R65ZVsA4MBJUJpU",
+      "scope": "The first independently identifiable request of subsection four point three is covered. The degree-saturation question of subsection four point two, the subsequent generalization of Theorem one point eight to an upper bound and further improvement questions in subsection four point four are distinct.",
+      "source_statement": "Bruda, Enumerating binary words restricted by subsequence frequency, arXiv version one dated June 30, 2026, page nineteen subsection four point three, asks first to extend Proposition three point four to words on a finite alphabet. Page twelve states the binary identity and pages twelve to thirteen prove it."
+    },
+    "dependencies": "Mathlib supplies the finite enumeration, list constructions, strict monotonicity, binomial coefficients, sums and products. The formal proof and its elaboration remain to be established by the server and repository workflow.",
+    "domains": "Natural run lengths and counts, a finite alphabet labeled by its natural indices, finite lists and finite position functions with no restriction on actual alphabet usage.",
+    "nonvacuity": "Arbitrary maximal-run words instantiate the premises, including matching one-letter patterns and hosts of positive length. Both finite index sets also have concrete nonempty examples.",
+    "preparer": "site-publication-86167a17ee148efcb3f8404ed0a50f063a057074",
+    "reviewer": "site-review-rVZ7fi3Hmdr7AVhWKrJA4ZaIp-p4R65ZVsA4MBJUJpU",
+    "source_sha256": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9",
+    "target_digest": "2df62dfe88b309c717f1123d66bcee0de93eaac8be8989ace1fda78eacd8507f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Glenn Bruda"
+    ],
+    "locator": "Page nineteen, subsection four point three, opening sentences proposing an extension of Proposition three point four.",
+    "path": "README.md",
+    "prior_credit": "Glenn Bruda proposed the finite alphabet extension and proved the binary identity in Proposition three point four. The explicit indexing by final host runs is the formulation of the proposed extension used here.",
+    "revision": "86167a17ee148efcb3f8404ed0a50f063a057074",
+    "sha256": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9"
+  },
+  "source_digest": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9",
+  "sources": {
+    "README.md": {
+      "sha256": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (m r R : ℕ) (x : Fin r → Fin m) (y : Fin R → Fin m)\n        (u : Fin r → ℕ) (v : Fin R → ℕ),\n      2 ≤ m →\n      (∀ i, 0 < u i) →\n      (∀ j, 0 < v j) →\n      (∀ i j : Fin r, i.val + 1 = j.val → x i ≠ x j) →\n      (∀ i j : Fin R, i.val + 1 = j.val → y i ≠ y j) →\n      let pattern := (List.ofFn (fun i => List.replicate (u i) (x i))).flatten\n      let host := (List.ofFn (fun j => List.replicate (v j) (y j))).flatten\n      let occurrences :=\n        (Finset.univ.filter (fun f : Fin pattern.length → Fin host.length =>\n          StrictMono f ∧ ∀ a : Fin pattern.length, host.get (f a) = pattern.get a)).card\n      let endpoints :=\n        Finset.univ.filter (fun g : Fin r → Fin R =>\n          StrictMono g ∧ ∀ i : Fin r, y (g i) = x i)\n      let earlierCount := fun (g : Fin r → Fin R) (i : Fin r) =>\n        (Finset.univ.filter (fun j : Fin R =>\n          (∀ t : Fin r, t < i → g t < j) ∧ j < g i ∧ y j = x i)).sum v\n      occurrences = endpoints.sum (fun g =>\n        Finset.univ.prod (fun i : Fin r =>\n          Nat.choose (earlierCount g i + v (g i)) (u i) -\n            Nat.choose (earlierCount g i) (u i)))\n",
+    "state": "preparing",
+    "target_digest": "2df62dfe88b309c717f1123d66bcee0de93eaac8be8989ace1fda78eacd8507f"
+  },
+  "target_id": "proposition"
+}
