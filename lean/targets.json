@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064516-DFB2-RunFormulaForSubsequenceOccurrencesOverFiniteAlphabets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Generalize Bruda's run formula for \\(c_p(w)\\) to arbitrary finite alphabets. Prove the following identity, indexed by the host runs that contain the last selected position of each successive pattern run.\n\nLet \\(G\\) be the set of tuples \\(g=(g_1,\\ldots,g_r)\\) satisfying \\(1\\le g_1<\\cdots<g_r\\le R\\) and \\(y_{g_i}=x_i\\) for every \\(1\\le i\\le r\\). For each \\(g\\in G\\), set \\(g_0=0\\) and define\n\\[\nM_i(g)=\\sum_{\\substack{g_{i-1}< j<g_i\\\\ y_j=x_i}} v_j\\qquad(1\\le i\\le r).\n\\]\nShow that\n\\[\nc_p(w)=\\sum_{g\\in G}\\prod_{i=1}^{r}\n\\left(\\binom{M_i(g)+v_{g_i}}{u_i}-\\binom{M_i(g)}{u_i}\\right).\n\\]\nUse \\(\\binom{a}{b}=0\\) for \\(b>a\\), with the usual empty sum and product conventions. When \\(r=0\\), the index set contains the single empty tuple.",
+          "title": "A run formula for subsequence occurrences over finite alphabets",
+          "value": "Gives an exact count of positional subsequence occurrences in a fixed host word using the letters and lengths of its runs and those of the pattern."
+        },
+        "zh": {
+          "statement": "将 Bruda 计算 \\(c_p(w)\\) 的游程公式推广到任意有限字母表。证明下面的恒等式。求和的索引记录每段模式游程的最后一个所选位置所在的宿主游程。\n\n令 \\(G\\) 为满足 \\(1\\le g_1<\\cdots<g_r\\le R\\) 且对每个 \\(1\\le i\\le r\\) 都有 \\(y_{g_i}=x_i\\) 的元组 \\(g=(g_1,\\ldots,g_r)\\) 的集合。对每个 \\(g\\in G\\)，置 \\(g_0=0\\)，定义\n\\[\nM_i(g)=\\sum_{\\substack{g_{i-1}< j<g_i\\\\ y_j=x_i}} v_j\\qquad(1\\le i\\le r).\n\\]\n证明\n\\[\nc_p(w)=\\sum_{g\\in G}\\prod_{i=1}^{r}\n\\left(\\binom{M_i(g)+v_{g_i}}{u_i}-\\binom{M_i(g)}{u_i}\\right).\n\\]\n当 \\(b>a\\) 时取 \\(\\binom{a}{b}=0\\)。空和与空积采用通常约定。当 \\(r=0\\) 时，索引集只含一个空元组。",
+          "title": "有限字母表上子序列出现次数的游程公式",
+          "value": "仅凭固定宿主词与模式词各游程的字母和长度，精确计算按位置选择计数的子序列出现次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Glenn Bruda"
+        ],
+        "locator": "Page nineteen, subsection four point three, opening sentences proposing an extension of Proposition three point four.",
+        "path": "README.md",
+        "prior_credit": "Glenn Bruda proposed the finite alphabet extension and proved the binary identity in Proposition three point four. The explicit indexing by final host runs is the formulation of the proposed extension used here.",
+        "revision": "86167a17ee148efcb3f8404ed0a50f063a057074",
+        "sha256": "a18ff25e3dea643b1f58d355b76fdda6c82b8d1aa3a8c8f0c77a05e0711956b9"
+      },
+      "state": "preparing",
+      "target_digest": "2df62dfe88b309c717f1123d66bcee0de93eaac8be8989ace1fda78eacd8507f"
+    }
+  }
 }
